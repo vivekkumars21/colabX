@@ -4,6 +4,7 @@ import {Server} from "socket.io"
 import {YSocketIO} from "y-socket.io/dist/server"
 
 const app = express()
+app.use(express.static("public"))
 const httpServer = createServer(app)
 
 const io = new Server(httpServer, {
@@ -25,9 +26,4 @@ app.get('/health', (req, res) => {
     message: "Server is running on port 3000",
     success :true })
 })
-app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "Server is running on port 3000",
-        success: true
-    })
-})
+
